@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Disease Detection</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🧪 Leaf Disease Detection</h1>
+
+    <div class="card">
+        <h2>Upload Leaf Image</h2>
+
+        {% if error %}
+            <p style="color:#ffb4b4;"><b>{{ error }}</b></p>
+        {% endif %}
+
+        <form method="POST" enctype="multipart/form-data" class="form">
+            <input type="file" name="image" required>
+            <button type="submit">Detect</button>
+        </form>
+
+        <br>
+        <a href="/" class="link">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

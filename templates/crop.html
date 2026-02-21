@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Crop Recommendation</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌾 Crop Recommendation</h1>
+
+    <div class="card">
+        <form method="POST" class="form">
+            <label>Season</label>
+            <select name="season" required>
+                <option value="kharif">Kharif</option>
+                <option value="rabi">Rabi</option>
+                <option value="zaid">Zaid</option>
+            </select>
+
+            <label>Soil Type (loamy / black / sandy / clay)</label>
+            <input type="text" name="soil_type" required>
+
+            <label>Irrigation (low / medium / high)</label>
+            <input type="text" name="irrigation" required>
+
+            <button type="submit">Recommend</button>
+        </form>
+
+        {% if rec %}
+            <h2 style="margin-top:16px;">Recommended Crops</h2>
+            <div class="card" style="background:rgba(255,255,255,.04);">
+                <ul>
+                    {% for c in rec %}
+                        <li>{{ c }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <br>
+        <a href="/" class="link">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

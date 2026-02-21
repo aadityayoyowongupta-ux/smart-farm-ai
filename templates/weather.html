@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Soil Health Check</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>🌱 Soil Health Check</h1>
+
+    <div class="card">
+        <form method="POST" class="form">
+            <label>Nitrogen (N)</label>
+            <input type="number" name="n" required>
+
+            <label>Phosphorus (P)</label>
+            <input type="number" name="p" required>
+
+            <label>Potassium (K)</label>
+            <input type="number" name="k" required>
+
+            <label>pH Value</label>
+            <input type="number" step="0.1" name="ph" required>
+
+            <button type="submit">Check Soil</button>
+        </form>
+
+        {% if advice %}
+            <h2 style="margin-top:20px;">Soil Advice</h2>
+            <div class="card" style="background:rgba(255,255,255,.04);">
+                <ul>
+                    {% for tip in advice %}
+                        <li>{{ tip }}</li>
+                    {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+
+        <br>
+        <a href="/" class="link">← Back to Home</a>
+    </div>
+</div>
+
+</body>
+</html>

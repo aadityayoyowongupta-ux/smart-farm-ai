@@ -1,0 +1,9 @@
+season,soil_type,irrigation,crop
+kharif,loamy,medium,Paddy
+kharif,black,medium,Cotton
+kharif,loamy,low,Maize
+rabi,loamy,medium,Wheat
+rabi,clay,low,Mustard
+rabi,sandy,low,Chickpea
+zaid,loamy,high,Watermelon
+zaid,sandy,medium,Cucumber
